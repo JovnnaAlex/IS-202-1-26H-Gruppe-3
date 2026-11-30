@@ -7,6 +7,25 @@
     var resource = Model.Match?.Resource;
     var sender = need?.PublicAuthority;
     var isPending = Model.Status == RequestStatus.Proposed;
+
+    // Sara: Norske visningsnavn for prioritet.
+    var priorityText = need?.Priority.ToString() switch
+    {
+        "Acute" => "Akutt",
+        "High" => "Høy",
+        "Normal" => "Normal",
+        "Planned" => "Planlagt",
+        _ => "Ikke oppgitt"
+    };
+
+    // Sara: Norske visningsnavn for tilgjengelighet.
+    var availabilityText = resource?.Availability.ToString() switch
+    {
+        "Available" => "Tilgjengelig",
+        "Reserved" => "Reservert",
+        "Unavailable" => "Utilgjengelig",
+        _ => "Ikke oppgitt"
+    };
 }
 
 <style>
@@ -31,6 +50,8 @@
     .request-detail .feedback { padding: 12px 16px; border-radius: 9px; background: #e8f0e8; margin-bottom: 18px; }
     .request-detail .decline { background: #f7e8e6; color: #a63e3e; }
     .request-detail .approve { background: #244D3B; color: white; }
+    .request-detail .phone-link { color: inherit; text-decoration: underline; }
+    .request-detail .phone-link:focus-visible { outline: 3px solid #719d80; outline-offset: 2px; }
     @@media (max-width: 650px) { .request-detail .fields { grid-template-columns: 1fr; } .request-detail .actions { flex-direction: column; } }
 </style>
 
@@ -48,7 +69,7 @@
         <h2>Informasjon om behovet</h2>
         <div class="fields">
             <div><span class="field-label">Behov</span><span class="field-value">@(need?.Title ?? "Ikke oppgitt")</span></div>
-            <div><span class="field-label">Prioritet</span><span class="field-value">@(need?.Priority.ToString() ?? "Ikke oppgitt")</span></div>
+            <div><span class="field-label">Prioritet</span><span class="field-value">@priorityText</span></div>
             <div><span class="field-label">Ønsket antall</span><span class="field-value">@Model.Quantity @(need?.Unit ?? "stk")</span></div>
             <div><span class="field-label">Kommune</span><span class="field-value">@(need?.Municipality ?? "Ikke oppgitt")</span></div>
             <div><span class="field-label">Behov fra</span><span class="field-value">@(need?.NeededFrom.ToString("dd.MM.yyyy HH:mm") ?? "Ikke oppgitt")</span></div>
@@ -65,7 +86,23 @@
         <div class="fields">
             <div><span class="field-label">Offentlig aktør</span><span class="field-value">@(sender?.Name ?? "Ikke oppgitt")</span></div>
             <div><span class="field-label">Kontaktperson</span><span class="field-value">@(need?.ContactName ?? "Ikke oppgitt")</span></div>
-            <div><span class="field-label">Telefon</span><span class="field-value">@(need?.ContactPhone ?? "Ikke oppgitt")</span></div>
+
+            <!-- Sara: Klikkbart telefonnummer for direkte kontakt med avsender. -->
+            <div>
+                <span class="field-label">Telefon</span>
+                <span class="field-value">
+                    @if (!string.IsNullOrWhiteSpace(need?.ContactPhone))
+                    {
+                        <a class="phone-link" href="tel:@(need.ContactPhone.Replace(" ", ""))">
+                            @need.ContactPhone
+                        </a>
+                    }
+                    else
+                    {
+                        <span>Ikke oppgitt</span>
+                    }
+                </span>
+            </div>
         </div>
     </section>
 
@@ -74,7 +111,7 @@
         <div class="fields">
             <div><span class="field-label">Ressurs</span><span class="field-value">@(resource?.Name ?? "Ikke oppgitt")</span></div>
             <div><span class="field-label">Registrert antall</span><span class="field-value">@(resource?.Quantity.ToString() ?? "–") @(resource?.Unit ?? "stk")</span></div>
-            <div><span class="field-label">Tilgjengelighet</span><span class="field-value">@(resource?.Availability.ToString() ?? "Ikke oppgitt")</span></div>
+            <div><span class="field-label">Tilgjengelighet</span><span class="field-value">@availabilityText</span></div>
         </div>
     </section>
 
