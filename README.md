@@ -320,6 +320,7 @@ KI-forslagene ble vurdert og tilpasset prosjektets eksisterende struktur, funksj
 - «Hvordan kan jeg koble eksisterende funksjonalitet til nye sider uten å påvirke andre deler av systemet?»
 - «Hvordan kan jeg feilsøke problemer med Docker og Aspire under lokal utvikling?»
 - «Hvordan kan jeg håndtere merge-konflikter og holde min branch oppdatert?»
+- - «Hvordan kan jeg endre prioritets- og tilgjengelighetsverdier til norske visningsnavn, gjøre telefonnummeret klikkbart og sikre at kun Akutt og Høy merkes som Haster?»
 
 ---
 
