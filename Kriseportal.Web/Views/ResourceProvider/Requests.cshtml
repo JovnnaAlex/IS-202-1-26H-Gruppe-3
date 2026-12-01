@@ -356,7 +356,19 @@
                 var need = request.Match?.Need;
                 var resource = request.Match?.Resource;
                 // Sara: Prioritetsverdiene kommer fra behovet.
-                var isUrgent = need != null && need.Priority != NeedPriority.Normal;
+                var isUrgent = need != null &&
+                    (need.Priority == NeedPriority.Acute ||
+                     need.Priority == NeedPriority.High);
+
+                // Sara: Kun Akutt og Høy merkes som Haster.
+                var priorityLabel = need?.Priority.ToString() switch
+                {
+                    "Acute" => "Haster",
+                    "High" => "Haster",
+                    "Normal" => "Normal prioritet",
+                    "Planned" => "Planlagt",
+                    _ => "Ikke oppgitt"
+                };
                 // Sara: Bruker navnet fra den offentlige aktørens brukerkonto.
                 var sender = need?.PublicAuthority?.Name ?? "Ukjent offentlig aktør";
 
@@ -364,7 +376,7 @@
                     <div class="request-card-top">
                         <span class="request-number">FORESPØRSEL #@request.RequestId</span>
                         <span class="request-priority @(isUrgent ? "priority-urgent" : "priority-normal")">
-                            @(isUrgent ? "Haster" : "Normal prioritet")
+                            @priorityLabel
                         </span>
                     </div>
 
