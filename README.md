@@ -373,7 +373,7 @@ Forslag fra KI ble vurdert, tilpasset prosjektets struktur og testet lokalt før
 
 ---
 
-## Almir
+## Almir Sopa (GitHub: 8m1lee)
 
 **Verktøy:** Claude
 
@@ -383,6 +383,6 @@ KI ble brukt som støtte under utviklingen og til å forstå hvordan Details-sid
 
 Forslag fra KI ble vurdert og tilpasset prosjektet før koden ble lagt inn i GitHub.
 
-**Oppgave 2 (backend):**
+**Backend:**
 
-I oppgave 2 hadde jeg ansvar for B06 (ApplicationUser og roller), B08 (fjerne rester fra Aspire-malen) og B12 (tilgangsstyring). Jeg kartla hva som manglet ut fra casen og koden i master, planla arbeidet, testet med `dotnet build` og `dotnet test`, og håndterte grener, merge og pull requests. Claude ble brukt som støtte til kodeutkast, forklaringer og feilsøking. Jeg gikk gjennom og godkjente alle endringer før de ble pushet.
+I oppgaven hadde jeg ansvar for B06 (ApplicationUser og roller), B08 (fjerne rester fra Aspire-malen), B12 (tilgangsstyring), B13 (statusflyt for behov), glemt passord og B38 (rydding i testprosjektet). Jeg kartla hva som manglet ut fra casen og koden i master, planla arbeidet, testet med `dotnet build` og `dotnet test`, og håndterte grener, merge og pull requests. Claude ble brukt som støtte til kodeutkast, forklaringer og feilsøking. Jeg gikk gjennom og godkjente alle endringer før de ble pushet.
