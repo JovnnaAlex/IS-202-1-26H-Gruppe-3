@@ -253,6 +253,13 @@ Jeg har brukt ChatGPT som støtte under utviklingen av Kriseportalen i IS-202. K
 - **ViewModels:** Forklaringer og forslag til struktur for `NeedViewModel`, `ResourceViewModel`, `RegisterViewModel` og `LoginViewModel`. Dette inkluderte datatyper, properties, navngivning og valideringsregler.
 - **Skjemaer og validering:** Hjelp med koblingen mellom registreringsskjemaer og ViewModels, kontroll av innsendte opplysninger med `ModelState.IsValid` og visning av feilmeldinger med `asp-validation-for`, blant annet i `Views/Need/Create.cshtml`.
 - **Registrering, innlogging og utlogging:** Kodeforslag og veiledning under arbeidet med `AccountController`, `Views/Account/Register.cshtml` og `Views/Account/Login.cshtml`. Funksjonaliteten ble tilpasset prosjektets eksisterende `ApplicationUser` og ASP.NET Core Identity.
+- **Matching:** Veiledning under utviklingen av matching mellom behov og ressurser, inkludert filtrering etter kategori og tilgjengelighet, MatchingController og ViewModels.
+- **Kodegjennomgang og forbedringer:** Brukte ChatGPT som mentor for å gjennomgå eksisterende kode, identifisere forbedringsmuligheter og forstå hvorfor endringene var nødvendige.
+- **Sikkerhet:** Veiledning ved begrensning av passordtilbakestilling og logging av passordlenker til utviklingsmiljøet, samt forklaring av CSRF-beskyttelse.
+- **Database og feilhåndtering:** Hjelp med å implementere en tydelig feilmelding ved manglende tilkoblingsstreng.
+- **Validering:** Forbedring av telefonnummer-validering slik at mellomrom ikke telles med i minimumskravet på åtte sifre.
+- **Kodekvalitet:** Identifisering og fjerning av ubrukt Output Cache, midlertidig testkode og unødvendig sortering.
+- **Programmeringsbegreper:** Forklaringer av Interface, Implementation, Dependency Injection, miljøer, caching og exceptions.
 - **Kodeforståelse og feilsøking:** Forklaringer av GET og POST og hvordan Controllers, Views og ViewModels samarbeider. KI ble også brukt til hjelp med manglende `public`, feil property-navn og problemer med namespaces.
 - **Testing og oppstart:** Veiledning ved testing av validering, brukerregistrering, innlogging, utlogging og feil innlogging, samt feilsøking ved oppstart med Visual Studio, Docker og Aspire.
 - **Git og GitHub:** Hjelp med branches, commits, push, pull requests, oppdatering fra master, merging og håndtering av merge-konflikter.
@@ -266,7 +273,14 @@ Jeg har brukt konkrete kodeforslag fra KI og fått hjelp til å legge dem inn og
 - Hvordan bygger vi registrering og innlogging på Identity-oppsettet som allerede finnes?
 - Hvordan får jeg gruppens endringer inn i min branch?
 - Hvordan håndterer jeg merge-konflikter og sender endringene mine til GitHub?
+- Hva er Dependency Injection, og hvordan brukes det i prosjektet?
+- Hvilke forbedringsmuligheter finnes i den eksisterende koden?
+- Hvordan kan jeg begrense logging av passordlenker til utviklingsmiljøet?
+- Hvordan håndterer jeg en manglende tilkoblingsstreng?
+- Hvordan kan jeg validere antall sifre i et telefonnummer uten å telle mellomrom?
+- Hva er CSRF, og hvordan beskytter applikasjonen seg mot dette?
 
+Mot slutten av prosjektet brukte jeg ChatGPT som mentor for å forbedre kodeforståelsen min og gjennomgå eksisterende kode. Jeg forsøkte først å finne løsninger selv og fikk deretter tilbakemeldinger, hint, forklaringer og konkrete kodeforslag ved behov. Endringene ble implementert og testet lokalt av meg. Passordtilbakestillingen ble testet i utviklingsmiljøet, men ikke i produksjonsmiljøet.
 ---
 
 ## Alex
