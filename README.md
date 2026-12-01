@@ -18,8 +18,15 @@ Applikasjonen inneholder følgende funksjonalitet:
 - **Oversikt over behov og ressurser:** Brukerne kan se registrert informasjon gjennom egne oversiktssider.
 - **Brukerprofil:** Applikasjonen har egne sider for visning og redigering av brukerprofil.
 - **Tilgangsstyring:** Brukerroller brukes til å begrense hvilke funksjoner ulike aktører har tilgang til.
+- **Tofaktorautentisering** (2FA): Offentlige aktører må bruke tofaktorautentisering ved innlogging, mens ressursleverandører kan velge å aktivere det via brukerprofilen.
 
 Løsningen er fortsatt under utvikling, og enkelte funksjoner og begrensninger kan endres frem mot ferdigstillelse.
+
+## Brukerflyt
+
+- **Offentlig aktør:** Logger inn med tofaktorautentisering, registrerer behov, finner tilgjengelige ressurser gjennom oversikter eller situasjonskartet og sender forespørsler til relevante ressursleverandører. Behovets status kan følges og oppdateres.
+
+- **Ressursleverandør:** Logger inn, registrerer og administrerer egne ressurser, mottar forespørsler fra offentlige aktører og kan godkjenne eller avslå disse.
 
 ## Systemarkitektur
 
@@ -34,6 +41,7 @@ Kriseportalen er utviklet med ASP.NET Core MVC og følger Model-View-Controller-
 - **Kart:** Leaflet brukes til geografisk plassering og visualisering av behov og ressurser.
 - **Docker:** Docker Compose starter webapplikasjonen og MariaDB som separate containere.
 - **.NET Aspire:** Brukes som alternativt utviklingsmiljø for å starte og administrere applikasjonen og databasen.
+
 
 ### Prosjektstruktur
 
@@ -104,9 +112,13 @@ Docker Compose vil:
 | Offentlig aktør | kommune@kriseportal.test | Kriseportal1! |
 | Ressursleverandør | ola@kriseportal.test | Kriseportal1! |
 
-Innlogging: `http://localhost:8080/Account/Login`
+Innlogging ressursleverandør: `http://localhost:8080/Account/Login`
 
-Registrering: `http://localhost:8080/Account/Register`
+Innlogging offentlig aktør: `http://localhost:8080/Account/PublicLogin`
+
+Registreringer for ressursleverandører: `http://localhost:8080/Account/Register`
+
+Offentlige aktører må konfigurere tofaktorautentisering ved første innlogging og bruke en autentiseringsapp ved senere innlogginger.
 
 **Steg 6: Stopp applikasjonen**
 
@@ -154,11 +166,11 @@ Ved kjøring med Aspire brukes port `3307` for MariaDB i det nåværende oppsett
 - Databasepassordet ligger i `docker-compose.yml` og må håndteres sikrere ved eventuell produksjonssetting.
 - Nøklene for innloggingscookies lagres inne i webcontaineren. Brukere kan derfor bli logget ut når containeren opprettes på nytt.
 - Ressursleverandører kan slette egne ressurser, men ressurser med status «Reservert» kan ikke slettes.
-- Ressursleverandørens dashboard har foreløpig begrenset visning av registrerte ressurser og statistikk.
+- Innstillinger-siden har foreløpig begrenset funksjonalitet. Valgene lagres kun lokalt i nettleseren og er ikke koblet til databasen.
 
 ## Testing
 
-Løsningen er testet lokalt på macOS med Docker Desktop. Testingen omfatter automatiserte tester og manuelle kontroller av sentrale funksjoner.
+Løsningen er testet lokalt på macOS og Windows med Docker Desktop. Testingen omfatter automatiserte tester og manuelle kontroller av sentrale funksjoner.
 
 ### 1. Automatiserte tester
 
@@ -172,8 +184,8 @@ dotnet test
 
 **Resultat fra siste testkjøring:**
 
-- Totalt: 28 tester
-- Bestått: 28
+- Totalt: 56 tester
+- Bestått: 56
 - Feilet: 0
 
 Testprosjektet inneholder blant annet `AuthorizationTests.cs`, som kontrollerer tilgangsstyring.
@@ -198,6 +210,7 @@ Systemtesting er gjennomført manuelt for å kontrollere at applikasjonens kompo
 | Velge geografisk plassering | Brukeren kan plassere en markør på kartet | Bestått |
 | Vise ressursdetaljer | Registrert informasjon og kartpunkt vises | Bestått |
 | Slette en ressurs | Ressursen slettes, brukeren sendes til «Mine ressurser», og oversikten oppdateres | Bestått |
+| Godkjenne ressursforespørsel | Behovet oppdateres til «Tildelt» når det er fullt dekket | Bestått |
 
 ### 3. Sikkerhetstesting
 
@@ -214,7 +227,18 @@ Applikasjonen benytter ASP.NET Core Identity for autentisering og rollebasert au
 
 Sikkerhetstiltakene er testet gjennom automatiserte tester og manuelle kontroller. Dette er ikke en fullstendig sikkerhetsrevisjon.
 
-### 4. Brukervennlighetstesting
+### 4. Tofaktorautentiseringstesting (2FA)
+
+Tofaktorautentisering er testet lokalt for både offentlige aktører og ressursleverandører.
+
+| Testscenario | Forventet resultat | Resultat |
+|---|---|---|
+| Offentlig aktør logger inn | Innlogging krever kode fra autentiseringsapp | Bestått |
+| Ressursleverandør hopper over 2FA | Valget huskes ved neste innlogging | Bestått |
+| Ressursleverandør aktiverer 2FA | Neste innlogging krever passord og appkode | Bestått |
+| Kontrollere 2FA-status | Brukerprofilen viser om 2FA er aktivert | Bestått |
+
+### 5. Brukervennlighetstesting
 
 Det er gjennomført manuelle kontroller av navigasjon og registreringsflyt.
 
@@ -226,10 +250,12 @@ Det er gjennomført manuelle kontroller av navigasjon og registreringsflyt.
 | Åpne bekreftelsessiden | Bekreftelsen vises med riktig layout | Bestått |
 | Trykke «Tilbake til dashboard» | Brukeren sendes til ressursleverandørens dashboard | Bestått |
 | Teste applikasjonen i mobilvisning | Sider, navigasjon og skjemaer skal kunne brukes på mindre skjermer | Bestått med forbedringsbehov |
+| Ekstern brukertest av 2FA | Testpersonen aktiverer 2FA og logger inn med appkode | Bestått |
+| Godkjenning av forespørsel | Behovet endres til «Tildelt» på kartet når det er fullt dekket | Bestått |
 
-Testene er gjennomført som manuelle funksjons- og brukervennlighetskontroller under utviklingen. Det er ikke gjennomført en formell brukertest med eksterne testpersoner.
+Testene er gjennomført som manuelle funksjons- og brukervennlighetskontroller under utviklingen. Det er gjennomført en formell brukertest med eksterne testpersoner.
 
-### 5. Videre testing og kjente mangler
+### 6. Videre testing og kjente mangler
 
 Følgende funksjoner bør kontrolleres nærmere:
 
@@ -278,7 +304,7 @@ Jeg har brukt ChatGPT som støtte gjennom utviklingen av Kriseportalen i IS-202.
 - **ASP.NET Core MVC:** Veiledning i utviklingen av Views/Need/Create.cshtml, inkludert Razor Views, asp-for, ViewModels, validering og skjemafunksjonalitet.
 - **Leaflet og kart:** Hjelp til å forstå hvordan kartet kobles til registreringsskjemaet, og hvordan breddegrad og lengdegrad håndteres.
 - **Git og GitHub:** Veiledning om opprettelse av branches, merging, oppdatering fra master, håndtering av merge konflikter og feilmeldinger. 
--**Frontend og design:** Diskusjoner om hvordan felles layout og navigasjon kunne utvikles i samarbeid med Figma-designet.
+- **Frontend og design:** Diskusjoner om hvordan felles layout og navigasjon kunne utvikles i samarbeid med Figma-designet.
 -**Prosjektplanlegging:** Veiledning rundt GitHub Projects, backlog, sprintplanlegging, arbeidsfordeling og avhengigheter mellom oppgaver. 
 -**Testing og dokumentasjon:** Hjelp til å forstå hvilke tester som bør gjennomføres for å kontrollere at funksjonaliteten oppfyller prosjektkravene.
   
@@ -287,10 +313,10 @@ Eksempler på prompts jeg har brukt:
 
 **Eksempler på prompter:**
 -«Hvordan bruker jeg asp-for for å koble inputfeltene i skjemaet til properties i NeedViewModel?»
--«Hvordan lager jeg Priority som en dropdown med Low, Medium og High i Razor View-en?»
+-«Hvorfor er det viktig å holde Controller, View og ViewModel adskilt i MVC-arkitekturen?»
 -«Hvordan kobler jeg Leaflet og map.js til id="map" i `Create.cshtml`?»
--«Hvordan legger jeg til validering med asp-validation-for?»
--«Hva kan jeg gjøre for min del av prosjektet basert på kravene i IS-202?»
+-«Hvorfor er det viktig å validere data både i Razor Views og på serversiden?»
+-«Hva forteller resultatene fra automatiserte tester om applikasjonens funksjonalitet?»
 
 ---
 
@@ -312,7 +338,6 @@ Jeg har brukt ChatGPT som støtte under utviklingen av Kriseportalen i IS-202. K
 KI-forslagene ble vurdert og tilpasset prosjektets eksisterende struktur, funksjonelle krav og design. Jeg har selv tatt valg knyttet til utforming, funksjonalitet og videre utvikling av løsningen.
 
 **Eksempler på prompter:**
-
 - «Hvordan kan jeg strukturere Controllers og Views for å sikre god sammenheng mellom frontend og backend?»
 - «Hvordan kan jeg implementere rollebasert innlogging med ASP.NET Core Identity?»
 - «Hvordan kan jeg utvikle et oversiktlig dashboard med god navigasjon og tydelig visuell struktur?»
@@ -320,7 +345,7 @@ KI-forslagene ble vurdert og tilpasset prosjektets eksisterende struktur, funksj
 - «Hvordan kan jeg koble eksisterende funksjonalitet til nye sider uten å påvirke andre deler av systemet?»
 - «Hvordan kan jeg feilsøke problemer med Docker og Aspire under lokal utvikling?»
 - «Hvordan kan jeg håndtere merge-konflikter og holde min branch oppdatert?»
-- - «Hvordan kan jeg endre prioritets- og tilgjengelighetsverdier til norske visningsnavn, gjøre telefonnummeret klikkbart og sikre at kun Akutt og Høy merkes som Haster?»
+- «Hvordan kan jeg endre prioritets- og tilgjengelighetsverdier til norske visningsnavn, gjøre telefonnummeret klikkbart og sikre at kun Akutt og Høy merkes som Haster?»
 
 ---
 
