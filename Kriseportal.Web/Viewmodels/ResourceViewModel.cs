@@ -75,5 +75,14 @@ public class ResourceViewModel : IValidatableObject
                 "Sluttdato kan ikke være før startdato.",
                 new[] { nameof(AvailableTo) });
         }
+
+        // Validerer at telefonnummeret har minst 8 sifre.
+        if (ContactPhone != null && ContactPhone.Count(char.IsDigit) < 8) 
+        {
+            yield return new ValidationResult(
+                 "Telefonnummeret må inneholde minst 8 sifre.",
+                 new[] { nameof(ContactPhone) });
+        }
     }
 }
+

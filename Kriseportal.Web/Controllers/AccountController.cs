@@ -545,6 +545,14 @@ public class AccountController(
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ForgotPassword(ForgotPasswordViewModel model)
     {
+        if (!environment.IsDevelopment())
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "Tilbakestilling av passord er foreløpig ikke tilgjengelig.");
+
+            return View(model);
+        }
         if (!ModelState.IsValid)
         {
             return View(model);

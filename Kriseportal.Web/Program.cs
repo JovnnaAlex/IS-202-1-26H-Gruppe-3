@@ -16,6 +16,11 @@ builder.Services.AddControllersWithViews();
 // Kobler appen til MariaDB via EF Core (Pomelo)
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
+if (connectionString == null)
+{
+    throw new InvalidOperationException("DefaultConnection mangler");
+}
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(
         connectionString,
@@ -26,7 +31,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
             errorNumbersToAdd: null)));
 
 
-builder.Services.AddOutputCache();
+
 
 //Setter opp Identity for brukere, roller og innlogging med lagring i databasen
 builder.Services
@@ -117,7 +122,6 @@ app.UseAuthorization();
 
 app.UseAntiforgery();
 
-app.UseOutputCache();
 
 app.MapStaticAssets();
 
