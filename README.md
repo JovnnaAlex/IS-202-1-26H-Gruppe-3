@@ -363,30 +363,32 @@ KI-forslagene ble vurdert og tilpasset prosjektets eksisterende struktur, funksj
 
 ---
 
-## Ada
+## Ada Ripegutu Valle (GitHub: adarv22)
 
 **Verktøy:** ChatGPT
 
-Jeg har brukt ChatGPT som en samtalepartner og veileder gjennom utviklingen av Kriseportalen. Jeg kommuniserer med KI omtrent som jeg ville snakket med et menneske. Jeg forklarer hva jeg jobber med, stiller spørsmål, diskuterer forslag og følger opp når jeg ikke forstår noe eller ønsker en annen løsning.
+Jeg har brukt ChatGPT som samtalepartner og veileder gjennom utviklingen av Kriseportalen. Jeg forklarer hva jeg jobber med, stiller spørsmål og diskuterer forslag. Når jeg står fast eller får en feilmelding, ber jeg om en forklaring og går gjennom løsningen steg for steg.
 
-Jeg foretrekker å jobbe steg for steg, slik at jeg forstår hva jeg gjør fremfor å bare kopiere ferdig kode.
+### Bruksområder
 
-**Bruksområder:**
-- **Kartfunksjonalitet:** Utvikling og feilsøking med Leaflet, JavaScript og geografiske koordinater.
-- **Programmering:** Forståelse av ASP.NET Core MVC, Razor Views og feilmeldinger.
-- **Git og GitHub:** Branches, commits, merging, pull requests og håndtering av konflikter.
-- **Docker og testing:** Oppstart av applikasjonen og MariaDB, tolking av terminalmeldinger og testing.
+- **Kartfunksjonalitet:** Utvikling og feilsøking med Leaflet og JavaScript, blant annet plassering av markører og overføring av koordinater til registreringsskjemaet.
+- **Programmering:** Forståelse av hvordan kontrollere, Razor-visninger og felles layout henger sammen i ASP.NET Core MVC, og hjelp til å tolke feilmeldinger.
+- **Innlogging og tofaktorautentisering:** Veiledning i arbeidet med egen innlogging for offentlige aktører, verifisering med kode i ASP.NET Core Identity og flyten for glemt passord.
+- **Git og GitHub:** Hjelp med branches, commits, merging og pull requests, og med å håndtere lokale endringer før jeg bytter branch.
+- **Docker, MariaDB og testing:** Oppstart av applikasjonen og databasen, tolking av terminalmeldinger og kontroll av testdata før opprydding i den lokale databasen.
 - **Dokumentasjon:** Strukturering og oppdatering av README med systemarkitektur, kjøreinstruksjoner og testresultater.
 
-**Eksempler på prompter:**
+### Eksempler på spørsmål jeg har stilt
+
 - «Hvordan lager jeg et Leaflet-kart hvor brukeren kan klikke og plassere en markør?»
-- «Hvordan kobler jeg map.js til registreringsskjemaet?»
-- «Hva betyr feilen om Scripts-seksjonen i _Layout.cshtml?»
-- «Hvordan merger jeg master inn i branchen min?»
+- «Hvordan kobler jeg `map.js` til registreringsskjemaet?»
+- «Hva betyr feilen om `Scripts`-seksjonen i `_Layout.cshtml`?»
+- «Hvordan håndterer jeg steget der en offentlig aktør skal skrive inn tofaktorkoden etter å ha logget inn med passord?»
+- «Hvordan sjekker jeg hvilke endringer som ikke er committet eller pushet i Git i Rider?»
 - «Hvordan tester jeg at Docker Compose starter både appen og databasen?»
 - «Hvordan dokumenterer jeg prosjektets funksjonalitet og testing i README?»
 
-Jeg bruker KI som støtte til å forstå og løse problemer, men gjennomfører arbeidet, vurderer forslagene og tester løsningene selv.
+Jeg har brukt forslagene fra ChatGPT som støtte til å forstå og løse problemer. Jeg har selv vurdert hvilke forslag som passer i prosjektet, gjort endringene og testet løsningene.
 
 ---
 ## Emma Sofie
