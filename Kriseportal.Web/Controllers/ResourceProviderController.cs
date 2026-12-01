@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Kriseportal.Web.DataAccess;
 using Kriseportal.Web.Models;
 using Kriseportal.Web.Models.Entities;
+using Kriseportal.Web.Services;
 
 namespace Kriseportal.Web.Controllers;
 
@@ -16,13 +17,16 @@ public class ResourceProviderController : Controller
 {
     private readonly ApplicationDbContext _context;
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly IRequestService _requestService;
 
     public ResourceProviderController(
         ApplicationDbContext context,
-        UserManager<ApplicationUser> userManager)
+        UserManager<ApplicationUser> userManager,
+        IRequestService requestService)
     {
         _context = context;
         _userManager = userManager;
+        _requestService = requestService;
     }
 
     // Sara: Viser ressursleverandørens dashboard med faktiske tall fra databasen.
@@ -272,12 +276,15 @@ public async Task<IActionResult> Index()
         }
 
         var resource = request.Match!.Resource!;
+        var need = request.Match!.Need!;
+        var fullyCovered = false;
 
         if (decision == "confirm")
         {
-            if (resource.Availability != ResourceAvailability.Available)
+            if (resource.Availability != ResourceAvailability.Available
+                || need.Status == NeedStatus.Resolved)
             {
-                TempData["RequestMessage"] = "Ressursen er ikke tilgjengelig for godkjenning.";
+                TempData["RequestMessage"] = "Ressursen er ikke tilgjengelig, eller behovet er allerede løst.";
                 return RedirectToAction(nameof(RequestDetails), new { id });
             }
 
@@ -287,19 +294,27 @@ public async Task<IActionResult> Index()
                             r.Match != null && r.Match.ResourceId == resource.ResourceId)
                 .SumAsync(r => (int?)r.Quantity) ?? 0;
 
-            if (request.Quantity > resource.Quantity - alreadyConfirmed)
+            // B35: Summerer det som allerede er godkjent for behovet, så det ikke blir overdekket
+            var confirmedForNeed = await _context.Requests
+                .Where(r => r.Status == RequestStatus.Confirmed &&
+                            r.Match != null && r.Match.NeedId == need.NeedId)
+                .SumAsync(r => (int?)r.Quantity) ?? 0;
+
+            var maxConfirmable = _requestService.MaxConfirmable(
+                request, need, resource, confirmedForNeed, alreadyConfirmed);
+
+            if (request.Quantity > maxConfirmable)
             {
-                TempData["RequestMessage"] = "Det er ikke nok ledige enheter til å godkjenne forespørselen.";
+                TempData["RequestMessage"] = maxConfirmable == 0
+                    ? "Behovet er allerede dekket, eller ressursen har ingen ledige enheter."
+                    : $"Det er bare plass til {maxConfirmable} {resource.Unit}. Forespørselen kan ikke godkjennes slik den er.";
                 return RedirectToAction(nameof(RequestDetails), new { id });
             }
 
-            request.Status = RequestStatus.Confirmed;
-
-            // Sara: Først når alle enhetene er fordelt, markeres hele ressursen som reservert.
-            if (alreadyConfirmed + request.Quantity == resource.Quantity)
-            {
-                resource.Availability = ResourceAvailability.Reserved;
-            }
+            // B35: Samme regler som i varsel-popupen: forespørsel, ressurs og behov oppdateres
+            fullyCovered = _requestService.Confirm(
+                request, need, resource, request.Quantity,
+                confirmedForNeed, alreadyConfirmed);
         }
         else
         {
@@ -312,7 +327,6 @@ public async Task<IActionResult> Index()
         request.RespondedAt = DateTime.UtcNow;
         
         // Varsler offentlig aktør når leverandøren godkjenner eller avslår.
-        var need = request.Match!.Need!;
 
         var notificationMessage = decision == "confirm"
             ? $"Forespørselen om {request.Quantity} {resource.Unit} av {resource.Name} er godkjent."
@@ -327,6 +341,23 @@ public async Task<IActionResult> Index()
                 ? notificationMessage[..200]
                 : notificationMessage
         });
+
+        // B35: Egen beskjed når behovet er fullt dekket, som i varsel-popupen
+        if (fullyCovered)
+        {
+            var coveredMessage =
+                $"Behovet «{need.Title}» er nå fullt dekket: {need.Quantity} av {need.Quantity} {need.Unit} bekreftet.";
+
+            _context.Notifications.Add(new Notification
+            {
+                UserId = need.PublicAuthorityId,
+                RequestId = request.RequestId,
+                NeedId = need.NeedId,
+                Message = coveredMessage.Length > 200
+                    ? coveredMessage[..200]
+                    : coveredMessage
+            });
+        }
 
         await _context.SaveChangesAsync();
         await transaction.CommitAsync();
