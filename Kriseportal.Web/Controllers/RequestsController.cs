@@ -14,15 +14,17 @@ public class RequestsController : Controller
 {
     private readonly ApplicationDbContext _context;
     private readonly IRequestNotificationSender _notificationSender;
+    private readonly IRequestService _requestService;
 
     public RequestsController(
         ApplicationDbContext context,
-        IRequestNotificationSender notificationSender)
+        IRequestNotificationSender notificationSender,
+        IRequestService requestService)
     {
         _context = context;
         _notificationSender = notificationSender;
+        _requestService = requestService;
     }
-
     [HttpGet]
     public async Task<IActionResult> Index()
     {
@@ -265,11 +267,9 @@ public async Task<IActionResult> Confirm(int id, int? quantity = null)
 
     var quantityToConfirm = quantity ?? request.Quantity;
 
-    var maxConfirmable = Math.Max(0, Math.Min(
-        request.Quantity,
-        Math.Min(
-            need.Quantity - confirmedForNeed,
-            resource.Quantity - confirmedForResource)));
+    // B35: Reglene ligger i RequestService, så leverandørportalen bruker de samme
+    var maxConfirmable = _requestService.MaxConfirmable(
+        request, need, resource, confirmedForNeed, confirmedForResource);
 
     if (quantityToConfirm < 1 || quantityToConfirm > maxConfirmable)
     {
@@ -280,24 +280,10 @@ public async Task<IActionResult> Confirm(int id, int? quantity = null)
         return RedirectToAction(nameof(Index));
     }
 
-    request.Quantity = quantityToConfirm;
-
-    request.Status = RequestStatus.Confirmed;
-    request.RespondedAt = DateTime.UtcNow;
-
-    var fullyCovered =
-        confirmedForNeed + request.Quantity >= need.Quantity;
-
-    // Behovet går gjennom Vurderes før det eventuelt blir Tildelt.
-    if (need.Status == NeedStatus.New)
-    {
-        need.Status = NeedStatus.UnderReview;
-    }
-
-    if (fullyCovered && need.Status == NeedStatus.UnderReview)
-    {
-        need.Status = NeedStatus.Assigned;
-    }
+    // B35: Godkjenner og oppdaterer status på forespørsel, behov og ressurs
+    var fullyCovered = _requestService.Confirm(
+        request, need, resource, quantityToConfirm,
+        confirmedForNeed, confirmedForResource);
 
     var responseMessage =
         $"Forespørselen om {request.Quantity} {resource.Unit} av {resource.Name} er bekreftet.";

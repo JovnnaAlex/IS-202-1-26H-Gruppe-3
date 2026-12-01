@@ -52,6 +52,9 @@ builder.Services.AddScoped<
     IRequestNotificationSender,
     LogRequestNotificationSender>();
 
+// B35: Felles regler for godkjenning av forespørsler, brukes av begge controllerne
+builder.Services.AddScoped<IRequestService, RequestService>();
+
 // B12: Hvor brukeren sendes når innlogging mangler eller rollen er feil
 builder.Services.ConfigureApplicationCookie(options =>
 {
