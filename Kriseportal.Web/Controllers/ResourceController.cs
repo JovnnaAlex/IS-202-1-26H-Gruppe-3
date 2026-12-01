@@ -26,42 +26,6 @@ public class ResourceController : Controller
         _userManager = userManager;
     }
 
-    // Sara: MIDLERTIDIG TEST.
-    // Lager en eksempelressurs kun i minnet.
-    // Den lagres ikke i databasen og skal fjernes etter testing.
-    private static Resource CreateTestResource()
-    {
-        return new Resource
-        {
-            ResourceId = -1,
-            Name = "Strømaggregat",
-            Description = "Strømaggregat som kan brukes ved strømbrudd og andre beredskapssituasjoner.",
-
-            CategoryId = 1,
-            Category = new Category
-            {
-                CategoryId = 1,
-                Name = "Utstyr"
-            },
-
-            Quantity = 2,
-            Unit = "stk",
-            Availability = ResourceAvailability.Available,
-
-            Municipality = "Kristiansand",
-
-            // Sara: Eksempelkoordinater for å teste kartet.
-            Latitude = 58.1467m,
-            Longitude = 7.9956m,
-
-            ContactName = "Testperson",
-            ContactPhone = "00000000",
-
-            // Sara: Testressursen har ingen ekte leverandør.
-            ProviderId = "midlertidig-test"
-        };
-    }
-
     // Sara: Viser oversikten over tilgjengelige ressurser.
     // B12: Bare offentlige aktører kan se ledige ressurser.
     [Authorize(Roles = AppRoles.PublicAuthority)]
@@ -73,15 +37,7 @@ public class ResourceController : Controller
             .Where(r => r.Availability == ResourceAvailability.Available)
             .OrderBy(r => r.Name)
             .ToListAsync();
-
-        // Sara: MIDLERTIDIG TEST.
-        // Legger testressursen til i listen uten å endre databasen.
-        resources.Add(CreateTestResource());
-
-        resources = resources
-            .OrderBy(r => r.Name)
-            .ToList();
-
+        
         return View(resources);
     }
     // B21: Utskrift av ressursliste per kommune
@@ -118,13 +74,6 @@ public class ResourceController : Controller
     
     public async Task<IActionResult> ResourceDetails(int id)
     {
-        // Sara: MIDLERTIDIG TEST.
-        // Åpner testressursen når brukeren klikker "Se detaljer".
-        if (id == -1)
-        {
-            return View(CreateTestResource());
-        }
-
         var resource = await _context.Resources
             .Include(r => r.Category)
             .FirstOrDefaultAsync(r =>
@@ -343,4 +292,3 @@ public class ResourceController : Controller
     }
 }
 
-// la til en if statement for modelstate validation Edgar
