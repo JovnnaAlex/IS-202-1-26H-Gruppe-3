@@ -26,7 +26,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
             errorNumbersToAdd: null)));
 
 
-builder.Services.AddOutputCache();
+
 
 //Setter opp Identity for brukere, roller og innlogging med lagring i databasen
 builder.Services
@@ -117,7 +117,6 @@ app.UseAuthorization();
 
 app.UseAntiforgery();
 
-app.UseOutputCache();
 
 app.MapStaticAssets();
 
