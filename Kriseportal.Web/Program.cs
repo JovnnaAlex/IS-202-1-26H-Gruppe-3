@@ -16,6 +16,11 @@ builder.Services.AddControllersWithViews();
 // Kobler appen til MariaDB via EF Core (Pomelo)
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
+if (connectionString == null)
+{
+    throw new InvalidOperationException("DefaultConnection mangler");
+}
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseMySql(
         connectionString,
