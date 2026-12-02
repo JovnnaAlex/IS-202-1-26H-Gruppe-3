@@ -392,22 +392,28 @@ Jeg har brukt forslagene fra ChatGPT som støtte til å forstå og løse problem
 
 **Verktøy:** Claude
 
-Jeg brukte Claude som støtte under utviklingen av `Views/Resource/Create.cshtml`. KI ble brukt til å forstå Razor og MVC, hvordan `asp-for` kobler skjemafeltene til `ResourceViewModel`, og hvorfor koordinatene sendes gjennom skjulte felt. Under testing ble KI brukt til feilsøking da koordinatene på resultatsiden ble vist som `0,0`.
+Jeg har brukt Claude som veileder gjennom arbeidet med ressursskjema, database, testdata og kart i Kriseportalen. Jeg forklarer hva jeg skal gjøre, ber om en plan i små steg og skriver koden selv, slik at jeg kan forklare den med egne ord. I felles filer gjør jeg bare små, målrettede endringer, og jeg sjekker `git diff --stat` før hver commit.
 
-Senere brukte jeg Claude som støtte i arbeidet med databasen og kartet. KI ble brukt til å forklare EF Core og migrasjoner, foreslå struktur for testdataene i `DataSeeder` og dele opp situasjonskartet med Leaflet i mindre steg. Jeg brukte også KI til feilsøking i Docker Compose og til å forstå en sårbarhet i MySqlConnector.
+**Bruksområder:**
+- **Hjelp til planlegging:** Dele større oppgaver opp i steg med egen commit, for eksempel situasjonskartet med Leaflet (B14), kartfilteret og «Akutt nå»-lista (B29) og beredskap per kommune vektet mot innbyggertall (B31).
+- **Støtte i koden:** Forståelse av Razor og MVC i `Views/Resource/Create.cshtml`, blant annet hvordan `asp-for` kobler skjemafeltene til `ResourceViewModel` og hvorfor koordinatene sendes gjennom skjulte felt. Senere forklaring av EF Core og migrasjoner, struktur for testdataene i `DataSeeder`, faredata fra NVE som kartlag (B30), avstandsvelger for ressurser nær et behov (B20) og `RequestService` med enhetstester.
+- **Match og Request (B15):** Forklaring av entitetene etter modell 1.2, med UNIQUE(NeedId, ResourceId), cascade-sletting og CHECK på antall. Jeg kjørte migrasjonen og testet i MariaDB at dobbel kobling og antall 0 blir avvist, og at forespørsler slettes sammen med koblingen.
+- **Feilsøking:** Koordinater som ble vist som `0,0` på resultatsiden, webappen som ikke fant databasen i Docker Compose, en sårbarhet i MySqlConnector og at bygget feilet etter merge.
+- **Alternative forklaringer:** Når jeg ikke forsto et svar, ba jeg om en enklere forklaring eller et eksempel fra vårt eget prosjekt, for eksempel forskjellen på `.html` og `.cshtml`, hvordan data går fra databasen gjennom `MapController` til kartet som JSON, og forskjellen på autentisering og autorisering.
 
-Jeg ba om forklaringer steg for steg, slik at jeg forsto koden før jeg skrev den inn selv. I felles filer gjorde jeg bare små, målrettede endringer, og jeg sjekket `git diff --stat` før hver commit.
+**Hva jeg har lært:**
+KI har gjort at jeg kommer raskere i gang, men læringen kom når jeg testet og feilsøkte selv. Ikke alle forslag passet prosjektet. Vi måtte for eksempel holde oss på EF Core 9 fordi Pomelo ikke støtter EF Core 10. Jeg har lært å stille mer presise spørsmål, kontrollere svarene mot dokumentasjonen og teste i MariaDB og på mobilbredde før jeg lager en pull request.
 
-Forslag fra KI ble vurdert, tilpasset prosjektets struktur og testet lokalt før koden ble lagt inn i GitHub.
-
-**Prompter:**
+**Eksempler på prompter:**
 - «Filen min skal være en html, men det finnes også cshtml. Hva er forskjellen?»
 - «Markøren på resultatsiden havner midt i havet. Vi tror det har med koordinatene å gjøre. Hva kan være feilen?»
 - «Hvordan kobler jeg ASP.NET Core til MariaDB med EF Core og Pomelo?»
 - «Jeg vil lage et situasjonskart med Leaflet der behovene vises etter prioritet. Kan du dele det opp i steg jeg kan gjøre selv?»
 - «Webappen finner ikke databasen når jeg kjører Docker Compose. Hva kan være feilen?»
+- «Hvordan sørger jeg for at samme ressurs ikke kan kobles to ganger til samme behov?»
+- «Kan du forklare dette på en enklere måte, med et eksempel fra vårt prosjekt?»
 
-- **B15 Match og Request:** Brukte Claude til å forklare entitetene Match og Request etter modell 1.2, med UNIQUE(NeedId, ResourceId), cascade-sletting og CHECK på antall. Jeg kjørte migrasjonen og testet i MariaDB at dobbel kobling og antall 0 blir avvist, og at forespørsler slettes sammen med koblingen.
+Forslag fra KI ble vurdert, tilpasset prosjektets struktur og testet lokalt før koden ble lagt inn i GitHub.
 
 ---
 
