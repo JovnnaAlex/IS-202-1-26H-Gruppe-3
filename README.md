@@ -309,7 +309,7 @@ Jeg har brukt konkrete kodeforslag fra KI og fått hjelp til å legge dem inn og
 Mot slutten av prosjektet brukte jeg ChatGPT som mentor for å forbedre kodeforståelsen min og gjennomgå eksisterende kode. Jeg forsøkte først å finne løsninger selv og fikk deretter tilbakemeldinger, hint, forklaringer og konkrete kodeforslag ved behov. Endringene ble implementert og testet lokalt av meg. Passordtilbakestillingen ble testet i utviklingsmiljøet, men ikke i produksjonsmiljøet.
 ---
 
-## Alex
+## Jovnna Alex Guttorm (Github: JovnnaAlex, AlexErHer) 
 
 **Verktøy:** ChatGPT
 Jeg har brukt ChatGPT som støtte gjennom utviklingen av Kriseportalen i IS-202. KI har hovedsakelig blitt brukt til å forstå programmeringskonsepter, få veiledning under implementering, feilsøking og bruk av Git og GitHub.
