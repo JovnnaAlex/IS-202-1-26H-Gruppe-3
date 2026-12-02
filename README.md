@@ -322,15 +322,12 @@ Jeg har brukt ChatGPT som støtte gjennom utviklingen av Kriseportalen i IS-202.
 -**Prosjektplanlegging:** Veiledning rundt GitHub Projects, backlog, sprintplanlegging, arbeidsfordeling og avhengigheter mellom oppgaver. 
 -**Testing og dokumentasjon:** Hjelp til å forstå hvilke tester som bør gjennomføres for å kontrollere at funksjonaliteten oppfyller prosjektkravene.
   
-Eksempler på prompts jeg har brukt:
-
-
 **Eksempler på prompter:**
--«Hvordan bruker jeg asp-for for å koble inputfeltene i skjemaet til properties i NeedViewModel?»
--«Hvorfor er det viktig å holde Controller, View og ViewModel adskilt i MVC-arkitekturen?»
--«Hvordan kobler jeg Leaflet og map.js til id="map" i `Create.cshtml`?»
--«Hvorfor er det viktig å validere data både i Razor Views og på serversiden?»
--«Hva forteller resultatene fra automatiserte tester om applikasjonens funksjonalitet?»
+- «Hvordan bruker jeg asp-for for å koble inputfeltene i skjemaet til properties i NeedViewModel?»
+- «Hvorfor er det viktig å holde Controller, View og ViewModel adskilt i MVC-arkitekturen?»
+- «Hvordan kobler jeg Leaflet og map.js til id="map" i `Create.cshtml`?»
+- «Hvorfor er det viktig å validere data både i Razor Views og på serversiden?»
+- «Hva forteller resultatene fra automatiserte tester om applikasjonens funksjonalitet?»
 
 ---
 
