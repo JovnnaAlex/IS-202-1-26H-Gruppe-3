@@ -182,11 +182,12 @@ Testene kjøres fra prosjektets rotmappe med:
 dotnet test
 ```
 
-**Resultat fra siste testkjøring:**
+**Resultat fra siste testkjøring (macOS, 2. desember 2026):**
 
-- Totalt: 56 tester
-- Bestått: 56
+- Totalt: 63 tester
+- Bestått: 63
 - Feilet: 0
+- Hoppet over: 0
 
 Testprosjektet inneholder blant annet `AuthorizationTests.cs`, som kontrollerer tilgangsstyring.
 
